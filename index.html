@@ -28,17 +28,17 @@
         height: auto !important;
         overflow: visible !important;
       }
-      header, main, .no-print {
+      #root, .no-print {
         display: none !important;
       }
-      #print-modal-wrapper {
-        position: static !important;
-        inset: auto !important;
-        background: transparent !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        overflow: visible !important;
+      #print-portal-root {
         display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
       }
       #print-modal-inner {
         max-width: 100% !important;
@@ -54,6 +54,7 @@
         box-shadow: none !important;
         border: none !important;
         border-radius: 0 !important;
+        color: #000000 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -455,8 +456,8 @@
         win.document.close();
       };
 
-      return (
-        <div id="print-modal-wrapper" className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm overflow-y-auto flex justify-center p-2 sm:p-6">
+      const modalMarkup = (
+        <div id="print-portal-root" className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm overflow-y-auto flex justify-center p-2 sm:p-6">
           <div id="print-modal-inner" className="w-full max-w-4xl flex flex-col gap-3">
             <div className="no-print bg-emerald-900 text-white px-4 py-3 rounded-xl shadow-lg flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -472,8 +473,8 @@
                     {availableSems.map((s) => <option key={s} value={s}>Semester {s}</option>)}
                   </select>
                 )}
-                <button onClick={() => window.print()} className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3.5 py-2 rounded-lg cursor-pointer">Cetak Langsung</button>
-                <button onClick={handlePrintCleanWindow} className="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 text-white font-semibold text-xs px-3.5 py-2 rounded-lg cursor-pointer">Buka Tab Cetak / PDF</button>
+                <button onClick={() => window.print()} className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3.5 py-2 rounded-lg cursor-pointer">Cetak / Simpan PDF</button>
+                <button onClick={handlePrintCleanWindow} className="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 text-white font-semibold text-xs px-3.5 py-2 rounded-lg cursor-pointer">Tab Cetak Mandiri</button>
                 <button onClick={onClose} className="p-2 bg-emerald-800 rounded-lg text-white cursor-pointer"><Icon name="x" className="w-4 h-4" /></button>
               </div>
             </div>
@@ -549,6 +550,8 @@
           </div>
         </div>
       );
+
+      return ReactDOM.createPortal(modalMarkup, document.body);
     };
 
     // ============================================================================
